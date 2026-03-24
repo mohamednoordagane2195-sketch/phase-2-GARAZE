@@ -1,0 +1,294 @@
+{
+  "users": [
+    {
+      "id": "6b90",
+      "fullName": "mohamednoor",
+      "email": "mohamednoordagane2195@gmail.com",
+      "phone": "0727568271",
+      "password": "Mnoor1234",
+      "role": "customer",
+      "createdAt": "2026-03-17T09:07:48.933Z"
+    },
+    {
+      "id": "ac0d",
+      "fullName": "mohaze33",
+      "email": "mohaze@gmail.com",
+      "phone": "+254722367345",
+      "password": "khalyd4321",
+      "role": "customer",
+      "createdAt": "2026-03-17T09:16:35.810Z"
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "323e",
+      "userId": "ac0d",
+      "name": "noha",
+      "model": "LE",
+      "year": "2012",
+      "plate": "KBR 887D",
+      "lastService": "2026-03-05",
+      "image": "https://www.popsci.com/wp-content/uploads/2019/06/19/KEEPNIPFNK4WWYJFSXLT2QFJPA.jpg?quality=85&w=2048",
+      "active": true
+    },
+    {
+      "id": "e195",
+      "userId": "ac0d",
+      "name": "Toyata",
+      "model": "LE",
+      "year": "2013",
+      "plate": "KBD 876W",
+      "lastService": "2026-03-04",
+      "image": "https://www.roulonselectrique.ca/media/images/Honda-Prologue.width-768.format-png.png"
+    },
+    {
+      "id": "befa",
+      "userId": "ac0d",
+      "name": "Tesla Model 3",
+      "model": "LE",
+      "year": "2024",
+      "plate": "KDP 455W",
+      "lastService": "2026-03-25",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwO_dgs760vP2hDVV7bwRa7U69_64JqhgReQ&s"
+    },
+    {
+      "id": "3c93",
+      "userId": "ac0d",
+      "name": "Honda Civic",
+      "model": "ML",
+      "year": "2013",
+      "plate": "KBB 127D",
+      "lastService": "2026-03-20",
+      "image": "https://imgd.aeplcdn.com/642x336/n/cw/ec/27074/civic-exterior-right-front-three-quarter-148156.jpeg?q=80"
+    },
+    {
+      "id": "8c00",
+      "userId": "ac0d",
+      "name": "BMW X5",
+      "model": "LE",
+      "year": "2013",
+      "plate": "KDP 455W",
+      "lastService": "2026-03-24",
+      "image": "https://images.netdirector.co.uk/gforces-auto/image/upload/w_740,h_493,q_auto,c_fill,f_auto,fl_lossy/auto-client/a9d22b187a9268cf1e4349cee1c991b3/x5_m.jpg"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "b2ab",
+      "userId": "ac0d",
+      "service": "Battery Replacement",
+      "vehicle": "Toyota Corolla 2020",
+      "plate": "KBR 887D",
+      "date": "2026-04-01",
+      "time": "22:01",
+      "location": "Main Workshop",
+      "price": 150,
+      "status": "approval",
+      "createdAt": "2026-03-23T14:56:38.813Z"
+    },
+    {
+      "id": "424d",
+      "userId": "ac0d",
+      "service": "Tire Rotation",
+      "vehicle": "Ford Mustang",
+      "plate": "ABC 123",
+      "date": "2026-03-25",
+      "time": "20:01",
+      "location": "Main Workshop",
+      "price": 60,
+      "status": "approval",
+      "createdAt": "2026-03-23T14:58:18.944Z"
+    },
+    {
+      "id": "b76e",
+      "userId": "ac0d",
+      "service": "Battery Replacement",
+      "vehicle": "Toyota Corolla 2020",
+      "plate": "KDP 455W",
+      "date": "2026-03-26",
+      "time": "13:19",
+      "location": "Main Workshop",
+      "price": 150,
+      "status": "pending",
+      "createdAt": "2026-03-24T07:16:28.178Z"
+    },
+    {
+      "id": "d3c8",
+      "userId": "ac0d",
+      "service": "Tire Rotation",
+      "vehicle": "Ford Mustang",
+      "plate": "KBB 127D",
+      "date": "2026-03-25",
+      "time": "14:47",
+      "location": "Main Workshop",
+      "price": 60,
+      "status": "pending",
+      "createdAt": "2026-03-24T07:43:39.145Z"
+    },
+    {
+      "id": "7fbd",
+      "userId": "ac0d",
+      "service": "Tire Rotation",
+      "vehicle": "Ford Mustang",
+      "plate": "KBB 127D",
+      "date": "2026-03-25",
+      "time": "16:39",
+      "location": "Main Workshop",
+      "price": 60,
+      "status": "pending",
+      "createdAt": "2026-03-24T08:35:00.648Z"
+    },
+    {
+      "id": "0c0b",
+      "userId": "ac0d",
+      "service": "AC Service",
+      "vehicle": "Toyota Corolla 2020",
+      "plate": "KDP 455W",
+      "date": "2026-03-31",
+      "time": "11:43",
+      "location": "Main Workshop",
+      "price": 100,
+      "status": "approval",
+      "createdAt": "2026-03-24T08:37:58.242Z"
+    },
+    {
+      "id": "9505",
+      "userId": "ac0d",
+      "service": "Oil Change",
+      "vehicle": "BWC-230",
+      "plate": "KDP 455W",
+      "date": "2026-03-30",
+      "time": "16:52",
+      "location": "Main Workshop",
+      "price": 45,
+      "status": "pending",
+      "createdAt": "2026-03-24T08:39:50.507Z"
+    },
+    {
+      "id": "24bd",
+      "userId": "ac0d",
+      "service": "AC Service",
+      "vehicle": "Revive Motors",
+      "plate": "KBD 876A",
+      "date": "2026-03-30",
+      "time": "17:58",
+      "location": "Main Workshop",
+      "price": 100,
+      "status": "approval",
+      "createdAt": "2026-03-24T08:52:50.705Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "e86f",
+      "name": "khalid",
+      "email": "maryanabdullahi987@gmai.com",
+      "phone": "+254742658378",
+      "message": "i need car repair",
+      "status": "rejected",
+      "createdAt": "2026-03-17T11:29:05.691Z"
+    },
+    {
+      "id": "e20a",
+      "name": "zuber",
+      "email": "admin@university.ac.ke",
+      "phone": "+254746583844",
+      "message": "Argent",
+      "status": "replied",
+      "createdAt": "2026-03-17T11:36:18.589Z",
+      "adminReply": "ok we will come"
+    }
+  ],
+  "mechanics": [
+    {
+      "id": "26e5",
+      "name": "Mohamednoor Dagane",
+      "email": "admin@university.ac.ke",
+      "phone": "+254742658378",
+      "specialty": "Car wash and car repair",
+      "experience": "7years",
+      "status": "active",
+      "avatar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQge4g8DsMfmpYRfVz15g6dadWsVKvmo3ydOg&s"
+    },
+    {
+      "id": "68b9",
+      "name": "khalo",
+      "email": "abdiaziznoor20@gmail.com",
+      "phone": "+254722367345",
+      "specialty": "Engine specialist",
+      "experience": "9years",
+      "status": "inactive",
+      "avatar": "https://img.freepik.com/free-photo/portrait-professional-handsome-car-mechanic-holding-wrenches-front-automobile-with-opened-hood_342744-261.jpg"
+    }
+  ],
+  "services": [
+    {
+      "id": "f200",
+      "name": "Oil change",
+      "description": "premium oil change",
+      "price": 30,
+      "duration": "2",
+      "category": "maintenance",
+      "status": "active",
+      "featured": true
+    },
+    {
+      "id": "2a86",
+      "name": "Engine Services",
+      "description": "Advanced diagnostic service to identify engine problems using modern computer scanning tools.",
+      "price": 400,
+      "duration": "5",
+      "category": "Engine Repair",
+      "status": "active",
+      "featured": true
+    },
+    {
+      "id": "371f",
+      "name": "Brake System",
+      "description": "Inspection and repair of the vehicle’s braking system",
+      "price": 800,
+      "duration": "6",
+      "category": "Brake Fluid Replacement",
+      "status": "inactive",
+      "featured": true
+    },
+    {
+      "id": "7185",
+      "name": "Air Conditioning",
+      "description": "Services related to the vehicle cooling system.",
+      "price": 1200,
+      "duration": "3",
+      "category": "AC Compressor Repair",
+      "status": "inactive",
+      "featured": true
+    },
+    {
+      "id": "1000",
+      "name": "Air Conditioning",
+      "description": "Inspection, repair, and refrigerant refill for vehicle air conditioning systems to restore proper cooling and comfort.",
+      "price": 900,
+      "duration": "6",
+      "category": "Brake Fluid Replacement",
+      "status": "inactive",
+      "featured": true
+    },
+    {
+      "id": "2721",
+      "name": "Engine Services",
+      "description": "Inspection, repair, and refrigerant refill for vehicle air conditioning systems to restore proper cooling and comfort.",
+      "price": 699,
+      "duration": "2",
+      "category": "maintenance",
+      "status": "active",
+      "featured": true
+    }
+  ],
+  "admin": [
+    {
+      "id": "1",
+      "email": "adminlogin10@gmail.com",
+      "password": "admin101"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
