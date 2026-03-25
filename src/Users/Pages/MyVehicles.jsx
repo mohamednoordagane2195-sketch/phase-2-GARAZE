@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Car, Plus, Edit, Trash2, Calendar, X, CheckCircle, AlertCircle } from 'lucide-react';
+import { Car, Plus, Edit, Trash2, Calendar, X, CheckCircle, AlertCircle, ImageOff } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { getUserVehicles, createVehicle, updateVehicle, deleteVehicle } from '../../js/vehicles';
 
@@ -24,6 +24,33 @@ const MyVehicles = () => {
   const [notification, setNotification] = useState({ show: false, type: '', message: '' });
   const [user, setUser] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [imageErrors, setImageErrors] = useState({});
+
+  // Default car images by brand/category
+  const defaultCarImages = {
+    default: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=300&fit=crop',
+    toyota: 'https://images.unsplash.com/photo-1623869675781-80aa31012e6c?w=400&h=300&fit=crop',
+    honda: 'https://images.unsplash.com/photo-1607861716497-e65d2d7e4e8a?w=400&h=300&fit=crop',
+    bmw: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&h=300&fit=crop',
+    mercedes: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=400&h=300&fit=crop',
+    audi: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=400&h=300&fit=crop',
+    ford: 'https://images.unsplash.com/photo-1551830820-330a71b99659?w=400&h=300&fit=crop',
+  };
+
+  const getDefaultImageForVehicle = (vehicleName) => {
+    const name = vehicleName?.toLowerCase() || '';
+    if (name.includes('toyota')) return defaultCarImages.toyota;
+    if (name.includes('honda')) return defaultCarImages.honda;
+    if (name.includes('bmw')) return defaultCarImages.bmw;
+    if (name.includes('mercedes') || name.includes('benz')) return defaultCarImages.mercedes;
+    if (name.includes('audi')) return defaultCarImages.audi;
+    if (name.includes('ford')) return defaultCarImages.ford;
+    return defaultCarImages.default;
+  };
+
+  const handleImageError = (vehicleId) => {
+    setImageErrors(prev => ({ ...prev, [vehicleId]: true }));
+  };
 
   // Load user from localStorage
   useEffect(() => {
@@ -49,6 +76,8 @@ const MyVehicles = () => {
       try {
         const data = await getUserVehicles(user.id);
         setVehicles(data);
+        // Reset image errors for new vehicles
+        setImageErrors({});
       } catch (error) {
         showNotification('error', 'Failed to load vehicles');
       } finally {
@@ -120,8 +149,11 @@ const MyVehicles = () => {
 
     setSubmitting(true);
     try {
-      // Use provided image URL or default
-      const vehicleImage = formData.image || 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=300&fit=crop';
+      // Use provided image URL or get default based on vehicle name
+      let vehicleImage = formData.image;
+      if (!vehicleImage || vehicleImage.trim() === '') {
+        vehicleImage = getDefaultImageForVehicle(formData.name);
+      }
 
       const vehiclePayload = {
         userId: user.id,
@@ -194,62 +226,83 @@ const MyVehicles = () => {
 
       {/* Vehicle Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {vehicles.map((vehicle) => (
-          <div key={vehicle.id} className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition">
-            <img
-              src={vehicle.image}
-              alt={vehicle.name}
-              className="w-full h-40 object-cover"
-            />
-            <div className="bg-blue-50 p-4 flex items-center gap-3">
-              <div className="bg-blue-100 p-2 rounded-lg">
-                <Car className="w-6 h-6 text-blue-600" />
+        {vehicles.map((vehicle) => {
+          const imageUrl = vehicle.image && !imageErrors[vehicle.id] 
+            ? vehicle.image 
+            : getDefaultImageForVehicle(vehicle.name);
+          
+          return (
+            <div key={vehicle.id} className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 hover:shadow-md transition flex flex-col">
+              {/* Image Container with better error handling */}
+              <div className="relative w-full h-48 bg-gray-100">
+                <img
+                  src={imageUrl}
+                  alt={vehicle.name}
+                  className="w-full h-full object-cover"
+                  onError={() => handleImageError(vehicle.id)}
+                  loading="lazy"
+                />
+                {/* Fallback icon if image fails to load */}
+                {imageErrors[vehicle.id] && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-gray-100">
+                    <Car className="w-12 h-12 text-gray-400 mb-2" />
+                    <p className="text-xs text-gray-500">Image not available</p>
+                  </div>
+                )}
               </div>
-              <div>
-                <h3 className="font-semibold text-gray-800">{vehicle.name}</h3>
-                <p className="text-sm text-gray-500">{vehicle.model} • {vehicle.year}</p>
+              
+              <div className="bg-blue-50 p-4 flex items-center gap-3">
+                <div className="bg-blue-100 p-2 rounded-lg">
+                  <Car className="w-6 h-6 text-blue-600" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-gray-800">{vehicle.name}</h3>
+                  <p className="text-sm text-gray-500">{vehicle.model} • {vehicle.year}</p>
+                </div>
+              </div>
+              
+              <div className="p-4 space-y-3 flex-1">
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-500">License Plate</span>
+                  <span className="font-mono font-medium text-gray-800">{vehicle.plate}</span>
+                </div>
+                <div className="flex justify-between items-center text-sm">
+                  <span className="text-gray-500">Last Service</span>
+                  <span className="flex items-center gap-1 text-gray-800">
+                    <Calendar size={14} className="text-gray-400" />
+                    {vehicle.lastService ? new Date(vehicle.lastService).toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric',
+                    }) : 'Not recorded'}
+                  </span>
+                </div>
+              </div>
+              
+              <div className="bg-gray-50 px-4 py-3 flex justify-end gap-2 border-t border-gray-100">
+                <button
+                  onClick={() => openEditModal(vehicle)}
+                  className="p-2 text-gray-500 hover:bg-white hover:text-blue-600 rounded-lg transition"
+                  title="Edit"
+                >
+                  <Edit size={18} />
+                </button>
+                <button
+                  onClick={() => handleDelete(vehicle.id)}
+                  className="p-2 text-gray-500 hover:bg-white hover:text-red-600 rounded-lg transition"
+                  title="Delete"
+                >
+                  <Trash2 size={18} />
+                </button>
               </div>
             </div>
-            <div className="p-4 space-y-3">
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-500">License Plate</span>
-                <span className="font-mono font-medium text-gray-800">{vehicle.plate}</span>
-              </div>
-              <div className="flex justify-between items-center text-sm">
-                <span className="text-gray-500">Last Service</span>
-                <span className="flex items-center gap-1 text-gray-800">
-                  <Calendar size={14} className="text-gray-400" />
-                  {new Date(vehicle.lastService).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    day: 'numeric',
-                  })}
-                </span>
-              </div>
-            </div>
-            <div className="bg-gray-50 px-4 py-3 flex justify-end gap-2 border-t border-gray-100">
-              <button
-                onClick={() => openEditModal(vehicle)}
-                className="p-2 text-gray-500 hover:bg-white hover:text-blue-600 rounded-lg transition"
-                title="Edit"
-              >
-                <Edit size={18} />
-              </button>
-              <button
-                onClick={() => handleDelete(vehicle.id)}
-                className="p-2 text-gray-500 hover:bg-white hover:text-red-600 rounded-lg transition"
-                title="Delete"
-              >
-                <Trash2 size={18} />
-              </button>
-            </div>
-          </div>
-        ))}
+          );
+        })}
 
         {/* Quick add card */}
         <div
           onClick={openAddModal}
-          className="bg-gray-50 rounded-xl border-2 border-dashed border-gray-200 p-6 flex flex-col items-center justify-center text-center hover:border-blue-300 transition cursor-pointer"
+          className="bg-gray-50 rounded-xl border-2 border-dashed border-gray-200 p-6 flex flex-col items-center justify-center text-center hover:border-blue-300 transition cursor-pointer min-h-[400px]"
         >
           <div className="bg-blue-100 p-3 rounded-full mb-3">
             <Plus className="w-6 h-6 text-blue-600" />
@@ -262,7 +315,7 @@ const MyVehicles = () => {
       {/* Modal */}
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl max-w-md w-full p-6 relative">
+          <div className="bg-white rounded-xl max-w-md w-full p-6 relative max-h-[90vh] overflow-y-auto">
             <button
               onClick={() => setShowModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
@@ -284,6 +337,7 @@ const MyVehicles = () => {
                   placeholder="e.g., Toyota Corolla"
                   required
                 />
+                <p className="text-xs text-gray-500 mt-1">This will determine the default car image</p>
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">Model *</label>
@@ -333,7 +387,7 @@ const MyVehicles = () => {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Vehicle Image URL</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Vehicle Image URL (Optional)</label>
                 <input
                   type="url"
                   name="image"
@@ -345,10 +399,17 @@ const MyVehicles = () => {
                 {imagePreview && (
                   <div className="mt-2">
                     <p className="text-xs text-gray-500 mb-1">Preview:</p>
-                    <img src={imagePreview} alt="Preview" className="w-20 h-20 rounded object-cover border" />
+                    <img 
+                      src={imagePreview} 
+                      alt="Preview" 
+                      className="w-20 h-20 rounded object-cover border"
+                      onError={() => setImagePreview(null)}
+                    />
                   </div>
                 )}
-                <p className="text-xs text-gray-500 mt-1">Leave empty to use default car image</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  Leave empty to use auto-generated image based on vehicle name
+                </p>
               </div>
               <button
                 type="button"

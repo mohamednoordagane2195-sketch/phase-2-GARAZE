@@ -119,14 +119,14 @@ const HomePage = () => {
   ];
 
   return (
-    <div className="bg-gray-50">
+    <div className="bg-gray-50" >
       {/* Hero Section with Background Image - Attached to navbar */}
-      <section className="relative min-h-[85vh] md:min-h-[90vh] flex items-center -mt-[1px] pt-0 overflow-hidden">
+      <section className="relative min-h-[80vh] md:min-h-[60vh] flex items-center pt-80 overflow-hidden" style={{ marginTop: '-1px' }}>
         {/* Background Image with Zero Opacity (fully visible) */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: 'url("https://i.ytimg.com/vi/P_n2bEkpKcU/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD7vW-s9F8IOrQd6ewmCYLK6u_bGg")',
+            backgroundImage: 'url("https://media.istockphoto.com/id/467923700/photo/mechanic-using-tablet-on-car.jpg?s=1024x1024&w=is&k=20&c=0Di8M2uD7OhTsJFyesd4nSu1Zx04QyaxF8BB95RlGcg=")',
             backgroundPosition: 'center 30%'
           }}
         >

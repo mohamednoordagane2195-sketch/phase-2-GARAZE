@@ -9,12 +9,12 @@ import { getUserBookings, createBooking, updateBooking, deleteBooking } from '..
 
 // Service options with icons
 const serviceOptions = [
-  { id: 'oil', name: 'Oil Change', icon: Droplet, price: 45 },
-  { id: 'tire', name: 'Tire Rotation', icon: Gauge, price: 60 },
-  { id: 'brake', name: 'Brake Inspection', icon: Settings, price: 80 },
-  { id: 'engine', name: 'Engine Diagnostic', icon: Wrench, price: 120 },
-  { id: 'battery', name: 'Battery Replacement', icon: Battery, price: 150 },
-  { id: 'ac', name: 'AC Service', icon: Wind, price: 100 },
+  { id: 'oil', name: 'Oil Change', icon: Droplet, price: 450 },
+  { id: 'tire', name: 'Tire Rotation', icon: Gauge, price: 600 },
+  { id: 'brake', name: 'Brake Inspection', icon: Settings, price: 800 },
+  { id: 'engine', name: 'Engine Diagnostic', icon: Wrench, price: 1200 },
+  { id: 'battery', name: 'Battery Replacement', icon: Battery, price: 1500 },
+  { id: 'ac', name: 'AC Service', icon: Wind, price: 1000 },
 ];
 
 function MyBookings() {

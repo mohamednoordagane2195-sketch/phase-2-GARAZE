@@ -40,6 +40,17 @@ const Navbar = () => {
     setIsLoginDropdownOpen(false); // Also close login dropdown on navigation
   }, [location.pathname]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isLoginDropdownOpen && !event.target.closest('.login-dropdown-container')) {
+        setIsLoginDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isLoginDropdownOpen]);
+
   const navItems = [
     { name: 'Home', path: '/', icon: Home },
     { name: 'Services', path: '/services', icon: Settings },
@@ -51,10 +62,14 @@ const Navbar = () => {
 
   const isActive = (path) => location.pathname === path;
 
+  const toggleLoginDropdown = () => {
+    setIsLoginDropdownOpen(!isLoginDropdownOpen);
+  };
+
   return (
     <>
       {/* Top Bar - Contact Info (Hidden on mobile) */}
-      <div className="hidden lg:block bg-blue-800 text-white text-sm py-2">
+     
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-6">
@@ -64,14 +79,10 @@ const Navbar = () => {
             </div>
           </div>
         </div>
-      </div>
+      
 
       {/* Main Navbar */}
-      <nav className={`w-full z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-blue-600 shadow-lg py-2 fixed top-0' 
-          : 'bg-blue-600 py-4'
-      }`}>
+      <nav className="w-full z-50 bg-blue-600 h-[80px] fixed top-0 left-0 flex items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
             {/* Logo */}
@@ -87,7 +98,7 @@ const Navbar = () => {
                 <span className="text-2xl font-bold text-white">
                   GAR<span className="text-yellow-300">AGE</span>
                 </span>
-                <span className="hidden sm:inline-block ml-2 text-xs text-blue-200">Auto Care</span>
+                <span className="hidden sm:inline-block ml-2 text-xs text-blue-200"></span>
               </div>
             </Link>
 
@@ -123,11 +134,10 @@ const Navbar = () => {
             <div className="hidden lg:flex items-center space-x-3">
               {/* Login Dropdown */}
               <div
-                className="relative"
-                onMouseEnter={() => setIsLoginDropdownOpen(true)}
-                onMouseLeave={() => setIsLoginDropdownOpen(false)}
+                className="relative login-dropdown-container"
               >
                 <button
+                  onClick={toggleLoginDropdown}
                   className="flex items-center space-x-2 px-4 py-2 rounded-lg text-sm font-medium text-white hover:bg-blue-700 transition-all duration-200 border border-blue-400"
                   aria-expanded={isLoginDropdownOpen}
                   aria-haspopup="true"

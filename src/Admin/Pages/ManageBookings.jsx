@@ -96,7 +96,6 @@ const ManageBookings = () => {
   // Calculate statistics with updated status names
   const pendingCount = bookings.filter(b => b.status === 'pending').length;
   const approvalCount = bookings.filter(b => b.status === 'approval').length;
-  const cancelledCount = bookings.filter(b => b.status === 'cancelled').length;
   const totalCount = bookings.length;
 
   // Pagination
@@ -133,7 +132,7 @@ const ManageBookings = () => {
       </div>
 
       {/* Stats cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <div className="bg-white rounded-xl shadow-sm p-4 flex items-center gap-3">
           <div className="bg-blue-100 p-2 rounded-lg">
             <Calendar className="w-5 h-5 text-blue-600" />
@@ -161,15 +160,6 @@ const ManageBookings = () => {
             <p className="text-sm text-gray-500">Approved</p>
             <p className="text-xl font-bold text-gray-800">{approvalCount}</p>
             <p className="text-xs text-gray-400">Confirmed appointments</p>
-          </div>
-        </div>
-        <div className="bg-white rounded-xl shadow-sm p-4 flex items-center gap-3">
-          <div className="bg-red-100 p-2 rounded-lg">
-            <XCircle className="w-5 h-5 text-red-600" />
-          </div>
-          <div>
-            <p className="text-sm text-gray-500">Cancelled</p>
-            <p className="text-xl font-bold text-gray-800">{cancelledCount}</p>
           </div>
         </div>
       </div>
@@ -202,7 +192,6 @@ const ManageBookings = () => {
             <option value="all">All Status</option>
             <option value="pending">Pending</option>
             <option value="approval">Approved</option>
-            <option value="cancelled">Cancelled</option>
           </select>
         </div>
       </div>
